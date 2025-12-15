@@ -1,0 +1,913 @@
+<html lang="en" class="scroll-smooth"><head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaultline Info Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+    body {
+    font-family: 'Inter', sans-serif;
+    background-color: #050505; /* Carbon Black */
+    color: #e5e5e5;
+    overflow-x: hidden;
+    }
+    html {
+    overflow-x: hidden;
+    }
+    /* Custom scrollbar for raw feel */
+    ::-webkit-scrollbar {
+    width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+    background: #333;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+    background: #9AE05F;
+    }
+    /* Details/Summary animation overrides */
+    details > summary {
+    list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+    display: none;
+    }
+    .text-stroke {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.1);
+    color: transparent;
+    }
+    /* Hide horizontal scrollbar on mobile */
+    .overflow-x-auto {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    }
+    .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+    }
+    /* Carousel styles - Mobile only */
+    @media (max-width: 767px) {
+    .carousel-slide {
+    min-width: 100%;
+    flex-shrink: 0;
+    }
+    #articleCarousel {
+    display: flex;
+    }
+    }
+    /* Ensure desktop grid is not affected */
+    @media (min-width: 768px) {
+    #articleCarousel {
+    transform: none !important;
+    }
+    }
+    /* Infinite scroll animation */
+    @keyframes scroll {
+    0% {
+    transform: translateX(0);
+    }
+    100% {
+    transform: translateX(-50%);
+    }
+    }
+    .scroll-container {
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+    }
+    .scroll-content {
+    display: flex;
+    gap: 1rem;
+    animation: scroll 30s linear infinite;
+    width: fit-content;
+    }
+    .scroll-content:hover {
+    animation-play-state: paused;
+    }
+    .logo-container {
+    background-color: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    height: 80px;
+    flex-shrink: 0;
+    }
+    .logo-text {
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    }
+    .logo-text.multiline {
+    text-align: left;
+    line-height: 1.3;
+    }
+    .logo-abc {
+    background-color: #1a1a1a;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+    /* Performance Carousel Styles */
+    #performanceCarousel {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    }
+    #performanceCarousel > div {
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+    isolation: isolate;
+    }
+    #performanceCarousel img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    }
+    @media (max-width: 767px) {
+    #performanceCarousel {
+    touch-action: pan-y pinch-zoom;
+    }
+    }
+    </style></head>
+    <body class="antialiased selection:bg-[#9AE05F] selection:text-white bg-neutral-950">
+    
+        <!-- Hero Section -->
+        <section class="relative h-screen flex flex-col justify-center overflow-hidden pt-16 md:pt-20 pb-40 md:pb-32">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="assets/herohero.png" alt="Hardcore Training" class="w-full h-full object-cover opacity-40 grayscale">
+                <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/50 to-transparent"></div>
+                <!-- Grid Overlay -->
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+            </div>
+    
+            <div class="relative z-10 max-w-7xl mx-auto px-6 text-center mb-24 md:mb-32">
+                <!-- Logo at top -->
+                <div class="mb-16 md:mb-20 flex justify-center items-center">
+                    <img src="assets/VLlogo.png" alt="Vaultline Logo" class="h-12 md:h-16 w-auto">
+                </div>
+                <h1 class="text-5xl md:text-8xl font-semibold uppercase tracking-tighter text-white mb-6 leading-none text-center">
+                    Inside <br> <span class="text-transparent bg-clip-text bg-gradient-to-b from-white to-[#9AE05F]">Strata</span>
+                </h1>
+                
+                <p class="text-neutral-400 text-sm md:text-lg max-w-xl mx-auto font-light leading-relaxed mb-6 text-center">
+                    Built for Durability. Engineered to Grow
+                </p>
+                
+                <div class="flex justify-center items-center gap-4">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-[#9AE05F] transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-[#9AE05F] transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-[#9AE05F] transition-colors">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-[#9AE05F] transition-colors">
+                        <i data-lucide="music" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-[#9AE05F] transition-colors">
+                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                
+                <div class="flex justify-center items-center mt-6">
+                    <a href="https://www.trustpilot.com/review/vaultline.co" target="_blank" rel="noopener noreferrer" class="opacity-80 hover:opacity-100 transition-opacity">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Trustpilot_Logo_%282022%29.svg" alt="Trustpilot" class="h-8 w-auto grayscale brightness-0 invert opacity-70">
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Trusted By Section -->
+            <div class="absolute bottom-8 left-0 right-0 z-10">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="text-center mb-8">
+                        <h3 class="text-white text-base md:text-lg font-medium leading-relaxed">
+                            Featured on 450+ news sites. Trusted trading technology.
+                        </h3>
+                    </div>
+                    <div class="scroll-container">
+                        <div class="scroll-content">
+                            <!-- First set of logos -->
+                            <div class="logo-container">
+                                <div class="logo-abc">
+                                    <div class="logo-text text-sm">abc</div>
+                                </div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-xl font-bold">AP</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-lg font-semibold">NBC</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-xl font-bold" style="font-family: serif;">SI</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-base font-bold">MorningNews</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-lg font-semibold">CBS</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-sm font-normal multiline">
+                                    International<br>Business<br>Times.
+                                </div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-lg font-semibold">2TWICE</div>
+                            </div>
+                            <!-- Duplicate set for seamless loop -->
+                            <div class="logo-container">
+                                <div class="logo-abc">
+                                    <div class="logo-text text-sm">abc</div>
+                                </div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-xl font-bold">AP</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-lg font-semibold">NBC</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-xl font-bold" style="font-family: serif;">SI</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-base font-bold">MorningNews</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-lg font-semibold">CBS</div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-sm font-normal multiline">
+                                    International<br>Business<br>Times.
+                                </div>
+                            </div>
+                            <div class="logo-container">
+                                <div class="logo-text text-lg font-semibold">2TWICE</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Infrastructure / Articles -->
+        <section id="infrastructure" class="py-16 bg-black">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div>
+                        <span class="text-[#9AE05F] text-xs font-semibold uppercase tracking-widest mb-2 block">AS SEEN ON</span>
+                        <h2 class="text-3xl md:text-4xl font-semibold uppercase tracking-tighter text-white">
+                            TRUSTED <br> SOURCES
+                        </h2>
+                    </div>
+                    <p class="text-neutral-400 text-sm max-w-sm text-right md:text-left font-light">
+                        Vaultline's Strata platform making headlines across leading financial and trading publications.
+                    </p>
+                </div>
+    
+                <div class="relative">
+                    <!-- Mobile Carousel Container -->
+                    <div class="relative overflow-hidden md:overflow-visible md:static">
+                        <div id="articleCarousel" class="flex md:grid md:grid-cols-4 gap-1 transition-transform duration-500 ease-in-out">
+                            <!-- Card 1 - AP News -->
+                            <a href="https://apnews.com/press-release/marketersmedia/vaultline-launches-strata-a-precision-algorithmic-tradingsystem-for-retail-forex-traders-9a6b9da891d7dfbff365c507db9c73aa" target="_blank" rel="noopener noreferrer" class="group relative aspect-[4/5] w-full md:w-auto bg-neutral-900 overflow-hidden border border-neutral-900 hover:border-[#9AE05F] transition-colors duration-300 block flex-shrink-0 carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Forex Trading">
+                                <div class="absolute top-0 left-0 w-full p-6">
+                                    <span class="text-[#9AE05F] text-xs font-semibold uppercase tracking-widest">AP NEWS</span>
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                                    <h3 class="text-lg font-semibold uppercase tracking-tight text-white mb-1">Vaultline Launches Strata</h3>
+                                    <p class="text-xs text-neutral-400 uppercase tracking-widest">Precision Algorithmic Trading System for Retail Forex Traders</p>
+                                </div>
+                            </a>
+            
+                            <!-- Card 2 - Street Insider -->
+                            <a href="https://www.streetinsider.com/The+Financial+Capital/Vaultline+Launches+Strata%3A+A+Precision+Algorithmic+Trading+System+for+Retail+Forex+Traders/25018756.html" target="_blank" rel="noopener noreferrer" class="group relative aspect-[4/5] w-full md:w-auto bg-neutral-900 overflow-hidden border border-neutral-900 hover:border-[#9AE05F] transition-colors duration-300 block flex-shrink-0 carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Financial Markets">
+                                <div class="absolute top-0 left-0 w-full p-6">
+                                    <span class="text-[#9AE05F] text-xs font-semibold uppercase tracking-widest">STREET INSIDER</span>
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                                    <h3 class="text-lg font-semibold uppercase tracking-tight text-white mb-1">Strata Trading System Launch</h3>
+                                    <p class="text-xs text-neutral-400 uppercase tracking-widest">Adaptive Algorithms &amp; Risk Management for Retail Traders</p>
+                                </div>
+                            </a>
+            
+                            <!-- Card 3 - Barchart -->
+                            <a href="https://www.barchart.com/story/news/33214551/vaultline-launches-strata-a-precision-algorithmic-trading-system-for-retail-forex-traders" target="_blank" rel="noopener noreferrer" class="group relative aspect-[4/5] w-full md:w-auto bg-neutral-900 overflow-hidden border border-neutral-900 hover:border-[#9AE05F] transition-colors duration-300 block flex-shrink-0 carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Trading Analytics">
+                                <div class="absolute top-0 left-0 w-full p-6">
+                                    <span class="text-[#9AE05F] text-xs font-semibold uppercase tracking-widest">BARCHART</span>
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                                    <h3 class="text-lg font-semibold uppercase tracking-tight text-white mb-1">Algorithmic Trading Innovation</h3>
+                                    <p class="text-xs text-neutral-400 uppercase tracking-widest">MT5 Platform with 24/7 Operation &amp; AI Insights</p>
+                                </div>
+                            </a>
+            
+                            <!-- Card 4 - Best of Best Review -->
+                            <a href="https://bestofbestreview.com/awards/vaultline-best-algorithmic-trading-software-for-retail-traders-in-portland-of-2025" target="_blank" rel="noopener noreferrer" class="group relative aspect-[4/5] w-full md:w-auto bg-neutral-900 overflow-hidden border border-neutral-900 hover:border-[#9AE05F] transition-colors duration-300 block flex-shrink-0 carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Award Recognition">
+                                <div class="absolute top-0 left-0 w-full p-6">
+                                    <span class="text-[#9AE05F] text-xs font-semibold uppercase tracking-widest">BEST OF BEST</span>
+                                </div>
+                                <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                                    <h3 class="text-lg font-semibold uppercase tracking-tight text-white mb-1">Best Trading Software 2025</h3>
+                                    <p class="text-xs text-neutral-400 uppercase tracking-widest">Recognized as Best Algorithmic Trading Software in Portland</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Buttons (Mobile Only) -->
+                    <button id="carouselPrev" class="md:hidden absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-all">
+                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    </button>
+                    <button id="carouselNext" class="md:hidden absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-all">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Essence / About Section -->
+        <section id="essence" class="py-16 bg-neutral-950 border-b border-neutral-900">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-semibold uppercase tracking-tighter text-white mb-6">
+                        Real <span class="text-[#9AE05F]">Performance</span>
+                    </h2>
+                    <div class="space-y-6 text-neutral-400 font-light text-sm md:text-base leading-relaxed">
+                        <p>
+                            Performance tracked in real time, measured across market conditions, and evaluated with risk in mind.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-12">
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-3xl font-semibold text-white tracking-tight">+220%</span>
+                            <span class="text-xs uppercase tracking-widest text-neutral-500">TOTAL MONTHLY GAIN</span>
+                        </div>
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-3xl font-semibold text-white tracking-tight">$7+ MILLION</span>
+                            <span class="block text-xs uppercase tracking-widest text-neutral-500 mt-1">PROFIT RETURN</span>
+                        </div>
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-3xl font-semibold text-white tracking-tight">24.2%</span>
+                            <span class="text-xs uppercase tracking-widest text-neutral-500">MAX DRAWDOWN</span>
+                        </div>
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-3xl font-semibold text-white tracking-tight">+1,100%</span>
+                            <span class="text-xs uppercase tracking-widest text-neutral-500">TOTAL ACCOUNT GROWTH</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-start items-center mt-8 relative z-30">
+                        <a href="https://www.myfxbook.com/portfolio/strata/11660908" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[#9AE05F] uppercase text-xs font-semibold tracking-widest border-b border-[#9AE05F] pb-1 hover:text-white hover:border-white transition-colors cursor-pointer" style="pointer-events: auto; position: relative; z-index: 30;">
+                            VIEW VERIFIED PERFORMANCE
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative h-96 w-full">
+                    <div class="absolute top-4 -right-4 w-full h-full border border-neutral-800 z-0"></div>
+                    <!-- Carousel Container -->
+                    <div class="relative z-10 w-full h-full overflow-hidden rounded-sm">
+                        <div id="performanceCarousel" class="flex transition-transform duration-500 ease-in-out h-full" style="will-change: transform;">
+                            <div class="w-full h-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+                                <img src="assets/myfx1.png" class="w-full h-full object-contain" alt="Performance Metrics" style="display: block;">
+                            </div>
+                            <div class="w-full h-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+                                <img src="assets/2023strata.png" class="w-full h-full object-contain" alt="2023 Strata Performance" style="display: block;">
+                            </div>
+                            <div class="w-full h-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+                                <img src="assets/2024strata.png" class="w-full h-full object-contain" alt="2024 Strata Performance" style="display: block;">
+                            </div>
+                            <div class="w-full h-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+                                <img src="assets/2025strata.png" class="w-full h-full object-contain" alt="2025 Strata Performance" style="display: block;">
+                            </div>
+                        </div>
+                        <!-- Navigation Buttons -->
+                        <button id="perfCarouselPrev" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-30 bg-black/70 hover:bg-black/90 text-white p-2 md:p-3 rounded-full transition-all touch-manipulation cursor-pointer" style="touch-action: manipulation; pointer-events: auto;">
+                            <i data-lucide="chevron-left" class="w-4 h-4 md:w-5 md:h-5"></i>
+                        </button>
+                        <button id="perfCarouselNext" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-30 bg-black/70 hover:bg-black/90 text-white p-2 md:p-3 rounded-full transition-all touch-manipulation cursor-pointer" style="touch-action: manipulation; pointer-events: auto;">
+                            <i data-lucide="chevron-right" class="w-4 h-4 md:w-5 md:h-5"></i>
+                        </button>
+                        <!-- Dots Indicator -->
+                        <div class="absolute bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+                            <button class="perf-carousel-dot w-2 h-2 rounded-full bg-[#9AE05F] opacity-100 transition-all" data-slide="0"></button>
+                            <button class="perf-carousel-dot w-2 h-2 rounded-full bg-neutral-600 opacity-50 transition-all" data-slide="1"></button>
+                            <button class="perf-carousel-dot w-2 h-2 rounded-full bg-neutral-600 opacity-50 transition-all" data-slide="2"></button>
+                            <button class="perf-carousel-dot w-2 h-2 rounded-full bg-neutral-600 opacity-50 transition-all" data-slide="3"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Methodology -->
+        <section id="methodology" class="py-16 bg-neutral-950 border-t border-neutral-900">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-semibold uppercase tracking-tighter text-white mb-6">
+                        Real <span class="text-[#9AE05F]">Strategy</span>
+                    </h2>
+                    <p class="text-neutral-400 text-sm md:text-base font-light leading-relaxed max-w-2xl mx-auto mb-12">
+                        Strategy design focused on process, protection, and long-term consistency.
+                    </p>
+                </div>
+                
+                <div class="flex justify-center mb-12">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-3xl font-semibold text-white tracking-tight">5+ YEARS</span>
+                            <span class="text-xs uppercase tracking-widest text-neutral-500">STRATEGY DEVELOPMENT</span>
+                        </div>
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-3xl font-semibold text-white tracking-tight">3+ YEARS</span>
+                            <span class="text-xs uppercase tracking-widest text-neutral-500">LIVE MARKET DATA</span>
+                        </div>
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-3xl font-semibold text-white tracking-tight">QUANT-LED</span>
+                            <span class="text-xs uppercase tracking-widest text-neutral-500">RULE-BASED ENGINEERING</span>
+                        </div>
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-3xl font-semibold text-white tracking-tight">24/5</span>
+                            <span class="text-xs uppercase tracking-widest text-neutral-500">MULTI-MARKET COVERAGE</span>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-neutral-800 border border-neutral-800">
+                        <!-- Feature 1 -->
+                        <div class="bg-neutral-950 p-8 hover:bg-neutral-900 transition-colors">
+                            <i data-lucide="layers" class="w-8 h-8 text-white mb-6"></i>
+                            <h3 class="text-lg font-medium text-white mb-3 uppercase tracking-tight">Multi-Pair Market Coverage</h3>
+                            <p class="text-neutral-500 text-sm font-light leading-relaxed">
+                                Diversified exposure across multiple FX pairs to reduce reliance on any single market condition.
+                            </p>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="bg-neutral-950 p-8 hover:bg-neutral-900 transition-colors">
+                            <i data-lucide="check-circle-2" class="w-8 h-8 text-white mb-6"></i>
+                            <h3 class="text-lg font-medium text-white mb-3 uppercase tracking-tight">Multi-Criteria Trade Logic</h3>
+                            <p class="text-neutral-500 text-sm font-light leading-relaxed">
+                                Trades execute only when multiple technical and structural conditions align.
+                            </p>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="bg-neutral-950 p-8 hover:bg-neutral-900 transition-colors">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-white mb-6"></i>
+                            <h3 class="text-lg font-medium text-white mb-3 uppercase tracking-tight">Risk Mitigation Controls</h3>
+                            <p class="text-neutral-500 text-sm font-light leading-relaxed">
+                                Built-in safeguards limit exposure and prevent over-leveraging during volatile conditions.
+                            </p>
+                        </div>
+                        <!-- Feature 4 -->
+                        <div class="bg-neutral-950 p-8 hover:bg-neutral-900 transition-colors">
+                            <i data-lucide="trending-up" class="w-8 h-8 text-white mb-6"></i>
+                            <h3 class="text-lg font-medium text-white mb-3 uppercase tracking-tight">Adaptive Position Management</h3>
+                            <p class="text-neutral-500 text-sm font-light leading-relaxed">
+                                Dynamic execution logic designed to improve pricing efficiency while maintaining strict risk limits.
+                            </p>
+                        </div>
+                        <!-- Feature 5 -->
+                        <div class="bg-neutral-950 p-8 hover:bg-neutral-900 transition-colors">
+                            <i data-lucide="headphones" class="w-8 h-8 text-white mb-6"></i>
+                            <h3 class="text-lg font-medium text-white mb-3 uppercase tracking-tight">Dedicated Support Team</h3>
+                            <p class="text-neutral-500 text-sm font-light leading-relaxed">
+                                Direct access to specialists for onboarding, configuration, and ongoing strategy-related questions.
+                            </p>
+                        </div>
+                        <!-- Feature 6 -->
+                        <div class="bg-neutral-950 p-8 hover:bg-neutral-900 transition-colors">
+                            <i data-lucide="server" class="w-8 h-8 text-white mb-6"></i>
+                            <h3 class="text-lg font-medium text-white mb-3 uppercase tracking-tight">Secure Execution Infrastructure</h3>
+                            <p class="text-neutral-500 text-sm font-light leading-relaxed">
+                                Institutional-grade systems designed for stability, uptime, and consistent trade execution.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Real Control Section -->
+        <section id="control" class="py-16 bg-neutral-950 border-b border-neutral-900">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-semibold uppercase tracking-tighter text-white mb-6">
+                        Real <span class="text-[#9AE05F]">Control</span>
+                    </h2>
+                    <div class="space-y-6 text-neutral-400 font-light text-sm md:text-base leading-relaxed">
+                        <p>
+                            Your funds remain in your own broker account, with full access, transparency, and control at all times.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-12">
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-lg font-semibold text-white tracking-tight uppercase">CLIENT-HELD</span>
+                            <span class="block text-xs uppercase tracking-widest text-neutral-500 mt-1">TRADING ACCOUNT</span>
+                        </div>
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-lg font-semibold text-white tracking-tight uppercase">NO CUSTODY</span>
+                            <span class="block text-xs uppercase tracking-widest text-neutral-500 mt-1">VAULTLINE NEVER HOLDS FUNDS</span>
+                        </div>
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-lg font-semibold text-white tracking-tight uppercase">FULL ACCESS</span>
+                            <span class="block text-xs uppercase tracking-widest text-neutral-500 mt-1">FULL WITHDRAWAL CONTROL</span>
+                        </div>
+                        <div class="border-l-2 border-[#9AE05F] pl-4">
+                            <span class="block text-lg font-semibold text-white tracking-tight uppercase">USER-DEFINED</span>
+                            <span class="block text-xs uppercase tracking-widest text-neutral-500 mt-1">RISK SETTINGS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative h-96 w-full">
+                    <div class="absolute top-4 -right-4 w-full h-full border border-neutral-800 z-0 rounded-xl"></div>
+                    <div class="relative z-10 w-full h-full overflow-hidden rounded-xl">
+                        <img src="assets/robot.png" class="w-full h-full object-contain rounded-xl" alt="Control Metrics" style="border-radius: 0.75rem;">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto px-6 mt-16 pt-8 border-t border-neutral-800">
+                <div class="text-center text-neutral-400 text-xs font-light leading-relaxed space-y-3">
+                    <p>
+                        Vaultline provides access to automated trading technology — not custody of capital. Strata operates directly on your personal trading account under your chosen broker, ensuring your funds are never pooled, transferred, or restricted.
+                    </p>
+                    <p>
+                        You retain full authority to monitor performance in real time, adjust risk parameters, withdraw funds, or disconnect the system whenever you choose.
+                    </p>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Plans & Pricing -->
+        <section id="plans" class="py-16 bg-black relative">
+            <!-- Geometric decoration -->
+            <div class="absolute top-0 right-0 w-1/3 h-full bg-neutral-900/20 skew-x-12 pointer-events-none"></div>
+    
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-semibold uppercase tracking-tighter text-white mb-6">
+                        How to <span class="text-[#9AE05F]">Access</span>
+                    </h2>
+                    <p class="text-neutral-400 font-light text-sm md:text-base leading-relaxed max-w-3xl mx-auto">
+                        Assuming Strata is a good fit, the strategy is designed to operate within a defined capital framework to ensure proper risk management and execution integrity. Qualified participants typically require a minimum of $20,000 to support both deployment and ongoing strategy access. If approved, here's how the process begins.
+                    </p>
+                </div>
+    
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Step 1 -->
+                    <div class="border border-neutral-800 bg-neutral-950 p-8 flex flex-col hover:border-neutral-600 transition-colors">
+                        <div class="text-center">
+                            <div class="text-xl font-medium text-white uppercase tracking-tight mb-2">STEP 1</div>
+                            <h3 class="text-xl font-medium text-white uppercase tracking-tight mb-6"><span class="text-[#9AE05F]">DISCOVERY CALL</span></h3>
+                            <ul class="space-y-4 text-left">
+                                <li class="flex items-start gap-3 text-sm text-neutral-400">
+                                    <i data-lucide="check" class="w-5 h-5 text-[#9AE05F] shrink-0 mt-0.5"></i>
+                                    <span>Review performance in-depth and Competative Edge</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-neutral-400">
+                                    <i data-lucide="check" class="w-5 h-5 text-[#9AE05F] shrink-0 mt-0.5"></i>
+                                    <span>Walk through strategy logic and execution approach</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-neutral-400">
+                                    <i data-lucide="check" class="w-5 h-5 text-[#9AE05F] shrink-0 mt-0.5"></i>
+                                    <span>Determine fit based on goals, experience, and capital</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+    
+                    <!-- Step 2 -->
+                    <div class="border-2 border-[#9AE05F] bg-neutral-950 p-8 flex flex-col">
+                        <div class="text-center">
+                            <div class="text-xl font-medium text-white uppercase tracking-tight mb-2">STEP 2</div>
+                            <h3 class="text-xl font-medium text-white uppercase tracking-tight mb-6"><span class="text-[#9AE05F]">ACCESS ECOSYSTEM</span></h3>
+                            <ul class="space-y-4 text-left">
+                                <li class="flex items-start gap-3 text-sm text-white">
+                                    <i data-lucide="check" class="w-5 h-5 text-[#9AE05F] shrink-0 mt-0.5"></i>
+                                    <span>1-on-1 onboarding with Strata configuration and account setup handled by a Vaultline specialist</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-white">
+                                    <i data-lucide="check" class="w-5 h-5 text-[#9AE05F] shrink-0 mt-0.5"></i>
+                                    <span>Access to the Vaultline automated ecosystem and in-house trading dashboard</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-white">
+                                    <i data-lucide="check" class="w-5 h-5 text-[#9AE05F] shrink-0 mt-0.5"></i>
+                                    <span>Hands-off strategy execution with real-time monitoring and ongoing system support</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+    
+                    <!-- Step 3 -->
+                    <div class="border border-neutral-800 bg-neutral-950 p-8 flex flex-col hover:border-neutral-600 transition-colors">
+                        <div class="text-center">
+                            <div class="text-xl font-medium text-white uppercase tracking-tight mb-2">STEP 3</div>
+                            <h3 class="text-xl font-medium text-white uppercase tracking-tight mb-6"><span class="text-[#9AE05F]">START TRADING</span></h3>
+                            <ul class="space-y-4 text-left">
+                                <li class="flex items-start gap-3 text-sm text-neutral-400">
+                                    <i data-lucide="check" class="w-5 h-5 text-[#9AE05F] shrink-0 mt-0.5"></i>
+                                    <span>Monitor performance and risk in real time</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-neutral-400">
+                                    <i data-lucide="check" class="w-5 h-5 text-[#9AE05F] shrink-0 mt-0.5"></i>
+                                    <span>Grow your portfolio or withdraw your earnings</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-neutral-400">
+                                    <i data-lucide="check" class="w-5 h-5 text-[#9AE05F] shrink-0 mt-0.5"></i>
+                                    <span>Ongoing dedicated support</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Footer -->
+        <footer class="bg-black border-t border-neutral-900 py-16">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h3 class="text-xl font-bold text-white mb-6">Legal Disclaimer</h3>
+                <div class="text-neutral-400 text-sm font-light leading-relaxed space-y-4">
+                    <p>
+                        Vaultline is a software provider. We do not manage capital, provide investment advice, execute trades on behalf of clients, or act as financial advisors. All users maintain full control over their trading accounts and are solely responsible for how our software is configured, deployed, and utilized.
+                    </p>
+                    <p>
+                        Engaging in the foreign exchange market—or any leveraged financial market—carries a high degree of risk and may not be suitable for all participants. Currency values can fluctuate significantly, and you may incur losses that exceed the capital you have allocated to your trading activities. Before using any automated trading software, it is essential to carefully evaluate your investment objectives, level of experience, and risk tolerance.
+                    </p>
+                    <p>
+                        Market conditions are influenced by numerous external factors—economic events, geopolitical developments, interest-rate changes, liquidity shocks, sudden volatility spikes, and other global occurrences. These factors may impact market behavior in ways that no software, algorithm, or system can predict or protect against.
+                    </p>
+                    <p>
+                        All information, demonstrations, analytics, and performance data presented by Vaultline are provided strictly for educational and informational purposes. They should not be interpreted as promises of performance, investment recommendations, or guarantees of financial outcomes. Past performance—whether live or simulated—is not indicative of future results.
+                    </p>
+                    <p>
+                        By using Vaultline software, you acknowledge that Vaultline bears no responsibility for losses, adverse outcomes, technical issues, brokerage-related events, or decisions made based on any information we provide. Automated trading involves inherent uncertainty, and outcomes can vary significantly depending on market conditions, broker execution, user settings, and other external factors.
+                    </p>
+                    <p>
+                        If needed, we strongly encourage seeking professional, independent financial advice before engaging in any trading activity.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    
+        <script>
+            lucide.createIcons();
+            
+            // Article Carousel for Mobile Only
+            (function() {
+                const carousel = document.getElementById('articleCarousel');
+                const prevBtn = document.getElementById('carouselPrev');
+                const nextBtn = document.getElementById('carouselNext');
+                const slides = document.querySelectorAll('.carousel-slide');
+                
+                if (!carousel || !prevBtn || !nextBtn || slides.length === 0) return;
+                
+                let currentIndex = 0;
+                const totalSlides = slides.length;
+                
+                function isMobile() {
+                    return window.innerWidth < 768; // md breakpoint
+                }
+                
+                function updateCarousel() {
+                    // Only apply transform on mobile
+                    if (isMobile()) {
+                        const slideWidth = 100; // 100% per slide
+                        const translateX = -currentIndex * slideWidth;
+                        carousel.style.transform = `translateX(${translateX}%)`;
+                    } else {
+                        // Reset transform on desktop
+                        carousel.style.transform = 'none';
+                    }
+                    
+                    // Update button states
+                    if (isMobile()) {
+                        prevBtn.disabled = currentIndex === 0;
+                        nextBtn.disabled = currentIndex === totalSlides - 1;
+                        prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+                        nextBtn.style.opacity = currentIndex === totalSlides - 1 ? '0.5' : '1';
+                    }
+                }
+                
+                function handlePrev() {
+                    if (!isMobile()) return;
+                    if (currentIndex > 0) {
+                        currentIndex--;
+                        updateCarousel();
+                    }
+                }
+                
+                function handleNext() {
+                    if (!isMobile()) return;
+                    if (currentIndex < totalSlides - 1) {
+                        currentIndex++;
+                        updateCarousel();
+                    }
+                }
+                
+                prevBtn.addEventListener('click', handlePrev);
+                nextBtn.addEventListener('click', handleNext);
+                
+                // Touch swipe support (mobile only)
+                let touchStartX = 0;
+                let touchEndX = 0;
+                
+                carousel.addEventListener('touchstart', (e) => {
+                    if (!isMobile()) return;
+                    touchStartX = e.changedTouches[0].screenX;
+                });
+                
+                carousel.addEventListener('touchend', (e) => {
+                    if (!isMobile()) return;
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                });
+                
+                function handleSwipe() {
+                    if (!isMobile()) return;
+                    const swipeThreshold = 50;
+                    const diff = touchStartX - touchEndX;
+                    
+                    if (Math.abs(diff) > swipeThreshold) {
+                        if (diff > 0 && currentIndex < totalSlides - 1) {
+                            // Swipe left - next
+                            currentIndex++;
+                            updateCarousel();
+                        } else if (diff < 0 && currentIndex > 0) {
+                            // Swipe right - previous
+                            currentIndex--;
+                            updateCarousel();
+                        }
+                    }
+                }
+                
+                // Initialize
+                updateCarousel();
+                
+                // Reset on window resize
+                let resizeTimer;
+                window.addEventListener('resize', () => {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        if (!isMobile()) {
+                            currentIndex = 0;
+                        }
+                        updateCarousel();
+                    }, 250);
+                });
+            })();
+            
+            // Performance Carousel
+            function initPerformanceCarousel() {
+                const carousel = document.getElementById('performanceCarousel');
+                const prevBtn = document.getElementById('perfCarouselPrev');
+                const nextBtn = document.getElementById('perfCarouselNext');
+                const carouselContainer = carousel ? carousel.closest('.relative.z-10') : null;
+                const dots = carouselContainer ? carouselContainer.querySelectorAll('.perf-carousel-dot') : [];
+                
+                if (!carousel || !prevBtn || !nextBtn) {
+                    console.error('Performance carousel elements not found', { carousel, prevBtn, nextBtn });
+                    return;
+                }
+                
+                let currentIndex = 0;
+                const totalSlides = 4;
+                let isTransitioning = false;
+                
+                function updateCarousel() {
+                    const translateX = -currentIndex * 100;
+                    carousel.style.transform = `translateX(${translateX}%)`;
+                    
+                    // Update dots
+                    dots.forEach((dot, index) => {
+                        if (index === currentIndex) {
+                            dot.classList.remove('bg-neutral-600', 'opacity-50');
+                            dot.classList.add('bg-[#9AE05F]', 'opacity-100');
+                        } else {
+                            dot.classList.remove('bg-[#9AE05F]', 'opacity-100');
+                            dot.classList.add('bg-neutral-600', 'opacity-50');
+                        }
+                    });
+                }
+                
+                function nextSlide() {
+                    if (isTransitioning) return;
+                    isTransitioning = true;
+                    currentIndex = (currentIndex + 1) % totalSlides;
+                    updateCarousel();
+                    setTimeout(() => { isTransitioning = false; }, 500);
+                }
+                
+                function prevSlide() {
+                    if (isTransitioning) return;
+                    isTransitioning = true;
+                    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                    updateCarousel();
+                    setTimeout(() => { isTransitioning = false; }, 500);
+                }
+                
+                prevBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    prevSlide();
+                });
+                nextBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    nextSlide();
+                });
+                
+                // Dot navigation
+                dots.forEach((dot, index) => {
+                    dot.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (index !== currentIndex && !isTransitioning) {
+                            currentIndex = index;
+                            updateCarousel();
+                        }
+                    });
+                });
+                
+                // Touch swipe support - improved for mobile
+                let touchStartX = 0;
+                let touchStartY = 0;
+                let touchEndX = 0;
+                let touchEndY = 0;
+                let isDragging = false;
+                
+                carousel.addEventListener('touchstart', (e) => {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                    isDragging = true;
+                }, { passive: true });
+                
+                carousel.addEventListener('touchmove', (e) => {
+                    if (!isDragging) return;
+                    // Prevent default to allow smooth scrolling
+                }, { passive: true });
+                
+                carousel.addEventListener('touchend', (e) => {
+                    if (!isDragging) return;
+                    touchEndX = e.changedTouches[0].clientX;
+                    touchEndY = e.changedTouches[0].clientY;
+                    
+                    const swipeThreshold = 50;
+                    const diffX = touchStartX - touchEndX;
+                    const diffY = touchStartY - touchEndY;
+                    
+                    // Only trigger swipe if horizontal movement is greater than vertical (to avoid conflicts with scrolling)
+                    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > swipeThreshold) {
+                        if (diffX > 0) {
+                            nextSlide();
+                        } else {
+                            prevSlide();
+                        }
+                    }
+                    
+                    isDragging = false;
+                }, { passive: true });
+                
+                // Initialize
+                updateCarousel();
+            }
+            
+            // Initialize when DOM is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPerformanceCarousel);
+            } else {
+                initPerformanceCarousel();
+            }
+            
+            // Initialize Lucide icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        </script>
+    
+    </body></html>
